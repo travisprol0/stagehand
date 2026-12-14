@@ -138,6 +138,7 @@ Copy [`.env.example`](.env.example) to `.env` and adjust values. Never commit `.
 | `GITHUB_TOKEN` | — | GitHub PAT for runner API (collector skips if unset) |
 | `GITHUB_ORG` | — | Organization slug for org-level runners |
 | `GITHUB_REPO` | — | `owner/repo` for repo-level runners; on talos use `travisprol0/lattice-log` |
+| `HEAVY_STALL_MINUTES` | `15` | Minutes a lattice-log heavy CI request may wait while Talos is idle before the Talos card shows "Heavy CI idle" (error after 60) |
 | `GITHUB_API_URL` | `https://api.github.com` | GitHub API base URL |
 | `DOCKER_HOST` | local socket | Docker daemon URL (optional) |
 

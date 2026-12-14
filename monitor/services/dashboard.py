@@ -103,6 +103,11 @@ def attention_items(host: Host) -> list[dict[str, str]]:
                 "text": f"{container.name}: {container.state_error}",
             }
         )
+    if host.name == settings.HOST_NAME:
+        # The heavy CI queue lives on the local (talos) host.
+        from monitor.services.heavy_queue import heavy_stall_items
+
+        items.extend(heavy_stall_items())
     return items
 
 
