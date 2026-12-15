@@ -126,6 +126,11 @@ class RunnerJob(models.Model):
     html_url = models.URLField(max_length=512, blank=True)
     status = models.CharField(max_length=32)
     conclusion = models.CharField(max_length=32, blank=True)
+    # Conclusion of the whole workflow run this job belongs to (blank while it runs).
+    run_conclusion = models.CharField(max_length=32, blank=True)
+    # For a `CI heavy` job: the CI run it was started for (from its run title,
+    # `heavy <branch> <sha> origin <id>`). Tells us which requests were served.
+    origin_run_id = models.BigIntegerField(null=True, blank=True, db_index=True)
     created_at = models.DateTimeField(null=True, blank=True)
     started_at = models.DateTimeField(null=True, blank=True)
     completed_at = models.DateTimeField(null=True, blank=True)

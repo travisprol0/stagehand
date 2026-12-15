@@ -130,6 +130,8 @@ GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "")
 GITHUB_ORG = os.environ.get("GITHUB_ORG", "")
 GITHUB_REPO = os.environ.get("GITHUB_REPO", "")
 GITHUB_API_URL = os.environ.get("GITHUB_API_URL", "https://api.github.com")
+# Minutes a heavy CI request may wait for an idle Talos before the dashboard flags it.
+HEAVY_STALL_MINUTES = int(os.environ.get("HEAVY_STALL_MINUTES", "15"))
 
 
 def _remote_hosts_from_env(env) -> dict[str, str]:

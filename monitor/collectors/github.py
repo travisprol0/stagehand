@@ -120,6 +120,15 @@ def _pr_number(run: dict) -> int | None:
     return None
 
 
+_ORIGIN_RE = re.compile(r"^heavy \S+ [0-9a-f]{40} origin (\d+)$")
+
+
+def _origin_run_id(run: dict) -> int | None:
+    """The CI run a `CI heavy` run was started for, read from its run title."""
+    match = _ORIGIN_RE.match(run.get("display_title") or "")
+    return int(match.group(1)) if match else None
+
+
 def _job_fields(job: dict, repository: str, run: dict | None = None) -> dict:
     return {
         "current_pr_number": _pr_number(run or {}),
@@ -174,6 +183,8 @@ def _store_job(job: dict, repository: str, run: dict, hosts: list[Host]) -> None
             "html_url": job.get("html_url") or "",
             "status": status,
             "conclusion": job.get("conclusion") or "",
+            "run_conclusion": run.get("conclusion") or "",
+            "origin_run_id": _origin_run_id(run),
             "created_at": _parse_github_dt(job.get("created_at")),
             "started_at": started_at,
             "completed_at": _parse_github_dt(job.get("completed_at")),
